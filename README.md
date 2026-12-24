@@ -105,7 +105,7 @@ int32_t carCode; // This value may be overriden if using a car with more then 9 
 
 ## Packet "B":
 
-Packet "B" features the same structure as Packet A, excluding 5 additional floats.
+Packet "B" features the same structure as Packet A, including 5 additional floats.
 
 Size: 316 bytes
 
@@ -154,7 +154,7 @@ Size: 368 Bytes
 Frequency: 60Hz
 
 ```c++
-struct PacketC : public PacketB {
+struct PacketC : public PacketTilda {
 char surfaceType[4]; // The kind of surface in contact with the tyres (T: tarmac, C: curb/kerb D: Dirt/Grass)
 int32_t currentLap; // The current lap being set in milliseconds
 float wheelSteeringAngle[2]; // Steering angle of the front wheels in radians (left to right)
@@ -199,10 +199,12 @@ Here is how you can use them in your program:
 #include <GT7UDPParser.h>
 GT7_UDP_Parser gt7Telem;
 Packet packetContent;
+IPAddress playstationIP;
+char packetVersion;
 
 void setup()
 {
-    gt7Telem.begin();
+    gt7Telem.begin(playstationIP, packetVersion);
     gt7Telem.sendHeartbeat();
 }
 
